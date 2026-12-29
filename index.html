@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لعبة الغمزة - Ghamza | Developed by Ziad &amp; Shaarawy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090b12;
+      --bg-card: #121624;
+      --bg-card-2: #181e31;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --accent: #06b6d4;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #1b173a 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(9, 11, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .hero-emoji {
+      font-size: 56px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero h2 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mode-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: right;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+    }
+
+    .mode-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .mode-icon.offline {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+    }
+
+    .mode-icon.online {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent);
+    }
+
+    .mode-info h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .mode-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Player Chips */
+    .player-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .player-chip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .player-chip button {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #ddd6fe;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Scratch Card */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(139, 92, 246, 0.5);
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .scratch-result {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(145deg, #161c30, #0d111f);
+    }
+
+    .scratch-result.winker {
+      background: linear-gradient(145deg, #4c1d24, #1f0a12);
+    }
+
+    .scratch-result.citizen {
+      background: linear-gradient(145deg, #064e3b, #0b1e1c);
+    }
+
+    .role-emoji {
+      font-size: 54px;
+      margin-bottom: 8px;
+    }
+
+    .role-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .role-desc {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    #scratchCanvas, #onlineScratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 900;
+      text-align: center;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin: 8px 0;
+    }
+
+    /* Voice Visualizer */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 14px;
+      gap: 12px;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+    }
+
+    .eq-bar {
+      width: 4px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 3px;
+      transition: height 0.08s ease;
+    }
+
+    /* Chat */
+    .chat-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 160px;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      background: var(--bg-card-2);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .chat-msg strong {
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .chat-msg.system {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      line-height: 1.7;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .modal-content ul {
+      padding-right: 18px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .reveal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-card-2);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .badge.winker { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.citizen { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: rgba(9, 11, 18, 0.8);
+    }
+
+    footer strong {
+      color: var(--accent);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .text-center { text-align: center; }
+    .muted { color: var(--text-muted); font-size: 0.88rem; }
+    .mt-2 { margin-top: 10px; }
+    .gap-row { display: flex; gap: 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" onclick="goHome()">
+      <div class="brand-icon">😉</div>
+      <div class="brand-text">
+        <h1>لعبة الغمزة</h1>
+        <span>Developed by Ziad &amp; Shaarawy</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundToggle" onclick="toggleSound()" title="الصوت">🔊</button>
+      <button class="icon-btn" onclick="openRules()">طريقة اللعب</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Home Screen -->
+    <section id="homeScreen" class="screen active">
+      <div class="card hero">
+        <div class="hero-emoji">😉</div>
+        <h2>لعبة الغمزة - Ghamza</h2>
+        <p>اكشف الغماز قبل ما يغمز لكل القعدة! العبوا على القهوة بتليفون واحد أو افتحوا روم أونلاين بالمايك والشات.</p>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card" onclick="showScreen('offlineSetupScreen')">
+          <div class="mode-icon offline">☕</div>
+          <div class="mode-info">
+            <h3>مود أوفلاين (على القهوة)</h3>
+            <p>أي عدد لاعبين على نفس الجهاز • كل واحد يخربش الكارت بتاعه ويشوف دوره بالسر.</p>
+          </div>
+        </div>
+
+        <div class="mode-card" onclick="showScreen('onlineAuthScreen')">
+          <div class="mode-icon online">🌐</div>
+          <div class="mode-info">
+            <h3>مود أونلاين (روم + مايك)</h3>
+            <p>اعمل روم بباسورد وابعته لأصحابك • توزيع أدوار لايف، شات، ومايك صوتي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Offline Setup -->
+    <section id="offlineSetupScreen" class="screen">
+      <div class="card">
+        <h3 style="margin-bottom: 10px;">☕ إعداد القعدة (أوفلاين)</h3>
+        <div class="form-group">
+          <label>أضف أسماء اللاعبين (3 لاعبين على الأقل):</label>
+          <div class="input-row">
+            <input type="text" id="offlinePlayerInput" placeholder="مثلاً: زياد، أحمد، عمر..." onkeypress="if(event.key==='Enter') addOfflinePlayer()" />
+            <button class="btn btn-primary btn-sm" onclick="addOfflinePlayer()">إضافة</button>
+          </div>
+        </div>
+
+        <div class="player-list" id="offlinePlayerList"></div>
+        <div class="info-pill" id="winkerCountInfo">أضف 3 لاعبين على الأقل لبدء اللعبة</div>
+
+        <div class="gap-row mt-2">
+          <button class="btn btn-secondary btn-sm" onclick="goHome()">رجوع</button>
+          <button class="btn btn-primary" onclick="startOfflineGame()">ابدأ توزيع الأدوار 😉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Offline Scratch Turn -->
+    <section id="offlineScratchScreen" class="screen">
+      <div class="card text-center">
+        <p class="muted" id="turnProgressText">اللاعب 1 من 5</p>
+        <h2 style="margin: 6px 0 12px;">دور: <span id="currentPlayerName" style="color: var(--accent);">---</span></h2>
+        <p class="muted" style="margin-bottom: 12px;">امسك التليفون وخربش الكارت عشان تشوف دورك، وماتوريش حد! 🤫</p>
+
+        <div class="scratch-wrapper">
+          <div class="scratch-result" id="offlineRoleBox">
+            <div class="role-emoji" id="offlineRoleEmoji">😉</div>
+            <div class="role-title" id="offlineRoleTitle">الغماز</div>
+            <div class="role-desc" id="offlineRoleDesc">اغمز للكل بالسر من غير ما يتكشف أمرك!</div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <button class="btn btn-primary mt-2" id="nextTurnBtn" style="display:none;" onclick="nextOfflineTurn()">تمام، حفظت دوري (التالي)</button>
+      </div>
+    </section>
+
+    <!-- 4. Offline Discussion & Reveal -->
+    <section id="offlineDiscussionScreen" class="screen">
+      <div class="card text-center">
+        <h2>بدأت الجولة! 👀</h2>
+        <p class="muted">الكل عرف دوره. دلوقتي راقبوا بعض... واللي يتغمزله يقول "مغموزلي"، وآخر واحد يشك هو اللي هيقول مين الغماز!</p>
+        <div class="timer-display" id="timerDisplay">03:00</div>
+        <div class="gap-row" style="justify-content:center; margin-bottom: 14px;">
+          <button class="btn btn-secondary btn-sm" id="timerToggleBtn" onclick="toggleTimer()">إيقاف / تشغيل</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetTimer()">إعادة ضبط</button>
+        </div>
+
+        <button class="btn btn-danger" onclick="revealOfflineRoles()">كشف الأدوار (مين الغماز؟)</button>
+        <div id="offlineRevealList" style="margin-top: 14px; text-align:right; display:none;"></div>
+
+        <div class="gap-row mt-2">
+          <button class="btn btn-secondary btn-sm" onclick="showScreen('offlineSetupScreen')">تعديل اللاعبين</button>
+          <button class="btn btn-primary" onclick="startOfflineGame()">جولة جديدة 🔁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Online Auth (Create / Join Room) -->
+    <section id="onlineAuthScreen" class="screen">
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">🌐 الروم الأونلاين</h3>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabCreate" onclick="switchOnlineTab('create')">إنشاء روم جديدة</button>
+          <button class="tab-btn" id="tabJoin" onclick="switchOnlineTab('join')">دخول روم موجودة</button>
+        </div>
+
+        <div class="form-group">
+          <label>اسمك في اللعبة:</label>
+          <input type="text" id="onlinePlayerName" placeholder="اكتب اسمك (مثلاً: زياد)" />
+        </div>
+        <div class="form-group">
+          <label>اسم الروم:</label>
+          <input type="text" id="onlineRoomName" placeholder="مثلاً: ahwa2026" />
+        </div>
+        <div class="form-group">
+          <label>باسورد الروم:</label>
+          <input type="password" id="onlineRoomPass" placeholder="اكتب باسورد سري" />
+        </div>
+
+        <div class="gap-row mt-2">
+          <button class="btn btn-secondary btn-sm" onclick="goHome()">رجوع</button>
+          <button class="btn btn-accent" id="onlineSubmitBtn" onclick="handleOnlineRoom()">إنشاء ودخول الروم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Online Room Lobby & Game -->
+    <section id="onlineRoomScreen" class="screen">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <h3 id="roomHeaderTitle">روم: ---</h3>
+            <span class="muted" id="roomRoleBadge">ضيف</span>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="leaveOnlineRoom()">خروج</button>
+        </div>
+
+        <!-- Voice Bar -->
+        <div class="voice-bar">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">المايك الصوتي (Live Mic)</div>
+            <div class="muted" id="micStatusText" style="font-size:0.78rem;">المايك مغلق</div>
+          </div>
+          <div class="eq-bars" id="eqBars">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="micToggleBtn" onclick="toggleMic()">🎤 فتح</button>
+        </div>
+
+        <!-- Players -->
+        <div style="margin-top:14px;">
+          <div class="muted" style="font-weight:700;">اللاعبون المتواجدون (<span id="onlinePlayersCount">0</span>):</div>
+          <div class="player-list" id="onlinePlayersList"></div>
+        </div>
+
+        <!-- Host Controls -->
+        <div id="hostControls" style="display:none; margin-bottom:12px;">
+          <div class="gap-row">
+            <button class="btn btn-primary" onclick="startOnlineRound()">توزيع الأدوار وبدء الجولة</button>
+            <button class="btn btn-danger btn-sm" onclick="revealOnlineRoles()">كشف الكل</button>
+          </div>
+        </div>
+
+        <!-- Personal Scratch Card (Online) -->
+        <div id="onlineScratchSection" style="display:none; margin:14px 0;">
+          <div class="scratch-wrapper" style="height:190px;">
+            <div class="scratch-result" id="onlineRoleBox">
+              <div class="role-emoji" id="onlineRoleEmoji">⏳</div>
+              <div class="role-title" id="onlineRoleTitle">في الانتظار</div>
+              <div class="role-desc" id="onlineRoleDesc">---</div>
+            </div>
+            <canvas id="onlineScratchCanvas"></canvas>
+          </div>
+          <button class="btn btn-secondary mt-2" id="sendWinkBtn" style="display:none;" onclick="sendQuickWink()">😉 ابعت إشارة غمزة سريعة للروم</button>
+        </div>
+
+        <div id="onlineRevealBox" style="display:none; margin-bottom:12px;"></div>
+
+        <!-- Chat -->
+        <div class="chat-box" id="roomChatBox"></div>
+        <div class="input-row">
+          <input type="text" id="chatInput" placeholder="اكتب رسالة في الروم..." onkeypress="if(event.key==='Enter') sendChatMessage()" />
+          <button class="btn btn-accent btn-sm" onclick="sendChatMessage()">إرسال</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    لعبة الغمزة - جميع الحقوق محفوظة &copy; 2026 | <strong>Developed by Ziad &amp; Shaarawy</strong>
+  </footer>
+
+  <!-- Rules Modal -->
+  <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this) closeRules()">
+    <div class="modal-content">
+      <h3>📖 طريقة لعب الغمزة</h3>
+      <ul>
+        <li>يتجمع 3 لاعبين أو أكثر (على القهوة أو أونلاين).</li>
+        <li>لو عدد اللاعبين <strong>5 أو أقل</strong> بيكون في <strong>غماز واحد</strong>.</li>
+        <li>لو عدد اللاعبين <strong>أكثر من 5</strong> بيكون في <strong>2 غمازات</strong>.</li>
+        <li>كل لاعب يخربش الكارت بتاعه بالسر عشان يعرف دوره (غماز أم مواطن).</li>
+        <li>الغماز يحاول يغمز لكل اللاعبين بالسر من غير ما يتكشف.</li>
+        <li>المواطنين يراقبوا بعض واللي يشك يكشف مين الغماز في نهاية الجولة!</li>
+      </ul>
+      <button class="btn btn-primary" onclick="closeRules()">فهمت، يلا نلعب!</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // ======= Sound Effects (Web Audio API) =======
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playBeep(freq = 520, duration = 0.08, type = 'sine') {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+      showToast(soundEnabled ? 'تم تشغيل الصوت' : 'تم كتم الصوت');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      playBeep(440, 0.05);
+    }
+
+    function goHome() {
+      showScreen('homeScreen');
+    }
+
+    function openRules() {
+      document.getElementById('rulesModal').classList.add('active');
+    }
+
+    function closeRules() {
+      document.getElementById('rulesModal').classList.remove('active');
+    }
+
+    // ======= Scratch Canvas Utility =======
+    function initScratchCanvas(canvasId, onRevealThreshold) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 320;
+      canvas.height = rect.height || 200;
+
+      // Silver scratch cover
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#64748b');
+      grad.addColorStop(0.5, '#cbd5e1');
+      grad.addColorStop(1, '#475569');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 20px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('خربش هنا عشان تشوف دورك 👆', canvas.width / 2, canvas.height / 2 + 6);
+
+      let isDrawing = false;
+      let revealed = false;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - r.left) * (canvas.width / r.width),
+          y: (clientY - r.top) * (canvas.height / r.height)
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!revealed) {
+          revealed = true;
+          playBeep(680, 0.06);
+          if (onRevealThreshold) onRevealThreshold();
+        }
+      }
+
+      canvas.onmousedown = (e) => { isDrawing = true; scratch(e); };
+      canvas.onmousemove = scratch;
+      window.onmouseup = () => { isDrawing = false; };
+      canvas.ontouchstart = (e) => { isDrawing = true; scratch(e); };
+      canvas.ontouchmove = scratch;
+      canvas.ontouchend = () => { isDrawing = false; };
+    }
+
+    // ======= Offline Mode =======
+    let offlinePlayers = [];
+    let offlineAssignments = [];
+    let currentTurnIndex = 0;
+    let timerSeconds = 180;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function addOfflinePlayer() {
+      const input = document.getElementById('offlinePlayerInput');
+      const name = input.value.trim();
+      if (!name) return;
+      offlinePlayers.push(name);
+      input.value = '';
+      playBeep(560, 0.06);
+      renderOfflinePlayers();
+    }
+
+    function removeOfflinePlayer(idx) {
+      offlinePlayers.splice(idx, 1);
+      renderOfflinePlayers();
+    }
+
+    function renderOfflinePlayers() {
+      const list = document.getElementById('offlinePlayerList');
+      list.innerHTML = offlinePlayers.map((p, i) => `
+        <div class="player-chip">
+          <span>${p}</span>
+          <button onclick="removeOfflinePlayer(${i})">×</button>
+        </div>
+      `).join('');
+
+      const info = document.getElementById('winkerCountInfo');
+      if (offlinePlayers.length < 3) {
+        info.textContent = 'أضف 3 لاعبين على الأقل لبدء اللعبة';
+      } else {
+        const winkers = offlinePlayers.length > 5 ? 2 : 1;
+        info.textContent = `عدد اللاعبين: ${offlinePlayers.length} | عدد الغمازات: ${winkers} 😉`;
+      }
+    }
+
+    function assignRoles(names) {
+      const count = names.length;
+      const winkerCount = count > 5 ? 2 : 1;
+      const indices = Array.from({ length: count }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const winkerSet = new Set(indices.slice(0, winkerCount));
+      return names.map((name, i) => ({
+        name,
+        role: winkerSet.has(i) ? 'winker' : 'citizen'
+      }));
+    }
+
+    function startOfflineGame() {
+      if (offlinePlayers.length < 3) {
+        showToast('لازم 3 لاعبين على الأقل!');
+        return;
+      }
+      offlineAssignments = assignRoles(offlinePlayers);
+      currentTurnIndex = 0;
+      document.getElementById('offlineRevealList').style.display = 'none';
+      showScreen('offlineScratchScreen');
+      loadOfflineTurn();
+    }
+
+    function loadOfflineTurn() {
+      const player = offlineAssignments[currentTurnIndex];
+      document.getElementById('turnProgressText').textContent = `اللاعب ${currentTurnIndex + 1} من ${offlineAssignments.length}`;
+      document.getElementById('currentPlayerName').textContent = player.name;
+
+      const box = document.getElementById('offlineRoleBox');
+      const emoji = document.getElementById('offlineRoleEmoji');
+      const title = document.getElementById('offlineRoleTitle');
+      const desc = document.getElementById('offlineRoleDesc');
+
+      if (player.role === 'winker') {
+        box.className = 'scratch-result winker';
+        emoji.textContent = '😉';
+        title.textContent = 'أنت الغماز!';
+        desc.textContent = 'اغمز لكل الناس بالسر من غير ما يمسكوك.';
+      } else {
+        box.className = 'scratch-result citizen';
+        emoji.textContent = '🕵️';
+        title.textContent = 'مواطن عادي';
+        desc.textContent = 'خلي بالك من عينيك وحاول تكتشف مين الغماز!';
+      }
+
+      document.getElementById('nextTurnBtn').style.display = 'none';
+      setTimeout(() => {
+        initScratchCanvas('scratchCanvas', () => {
+          document.getElementById('nextTurnBtn').style.display = 'inline-flex';
+        });
+      }, 60);
+    }
+
+    function nextOfflineTurn() {
+      currentTurnIndex++;
+      if (currentTurnIndex < offlineAssignments.length) {
+        loadOfflineTurn();
+      } else {
+        showScreen('offlineDiscussionScreen');
+        resetTimer();
+        toggleTimer();
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            playBeep(280, 0.4);
+            showToast('انتهى الوقت! اكشفوا الغماز!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 180;
+      updateTimerUI();
+    }
+
+    function revealOfflineRoles() {
+      const container = document.getElementById('offlineRevealList');
+      container.style.display = 'block';
+      container.innerHTML = offlineAssignments.map(a => `
+        <div class="reveal-item">
+          <strong>${a.name}</strong>
+          <span class="badge ${a.role}">${a.role === 'winker' ? '😉 الغماز' : '🕵️ مواطن'}</span>
+        </div>
+      `).join('');
+      playBeep(740, 0.15);
+    }
+
+    // ======= Online Mode (Firebase Firestore) =======
+    let db = null;
+    try {
+      // ضع إعدادات مشروع Firebase الخاصة بك هنا لتفعيل الأونلاين على استضافتك
+      const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID"
+      };
+      if (typeof firebase !== 'undefined' && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+      }
+    } catch (e) {
+      db = null;
+    }
+
+    let onlineTab = 'create';
+    let currentRoomId = null;
+    let currentOnlineUser = null;
+    let isRoomHost = false;
+    let roomUnsubscribe = null;
+    let lastRoundId = 0;
+
+    function switchOnlineTab(tab) {
+      onlineTab = tab;
+      document.getElementById('tabCreate').classList.toggle('active', tab === 'create');
+      document.getElementById('tabJoin').classList.toggle('active', tab === 'join');
+      document.getElementById('onlineSubmitBtn').textContent = tab === 'create' ? 'إنشاء ودخول الروم' : 'دخول الروم';
+    }
+
+    async function handleOnlineRoom() {
+      const name = document.getElementById('onlinePlayerName').value.trim();
+      const room = document.getElementById('onlineRoomName').value.trim().toLowerCase();
+      const pass = document.getElementById('onlineRoomPass').value.trim();
+
+      if (!name || !room || !pass) {
+        showToast('اكتب اسمك واسم الروم والباسورد!');
+        return;
+      }
+
+      if (!db) {
+        showToast('يرجى إضافة firebaseConfig داخل الكود لتفعيل وضع الأونلاين.');
+        return;
+      }
+
+      currentOnlineUser = name;
+      currentRoomId = room;
+      const roomRef = db.collection('ghamza_rooms').doc(room);
+
+      try {
+        const snap = await roomRef.get();
+        if (onlineTab === 'create') {
+          isRoomHost = true;
+          await roomRef.set({
+            password: pass,
+            host: name,
+            players: [name],
+            roles: {},
+            roundId: 0,
+            revealed: false,
+            chat: [{ sender: 'النظام', text: `تم إنشاء الروم بواسطة ${name}`, system: true }]
+          });
+        } else {
+          if (!snap.exists) {
+            showToast('الروم دي مش موجودة!');
+            return;
+          }
+          const data = snap.data();
+          if (data.password !== pass) {
+            showToast('باسورد الروم غلط!');
+            return;
+          }
+          isRoomHost = (data.host === name);
+          await roomRef.update({
+            players: firebase.firestore.FieldValue.arrayUnion(name),
+            chat: firebase.firestore.FieldValue.arrayUnion({ sender: 'النظام', text: `${name} انضم للروم`, system: true })
+          });
+        }
+
+        document.getElementById('roomHeaderTitle').textContent = `روم: ${room}`;
+        document.getElementById('roomRoleBadge').textContent = isRoomHost ? 'أنت الهوست (Host)' : `اللاعب: ${name}`;
+        document.getElementById('hostControls').style.display = isRoomHost ? 'block' : 'none';
+        lastRoundId = 0;
+
+        subscribeToRoom(roomRef);
+        showScreen('onlineRoomScreen');
+      } catch (err) {
+        showToast('حصل خطأ في الاتصال بالروم');
+      }
+    }
+
+    function subscribeToRoom(roomRef) {
+      if (roomUnsubscribe) roomUnsubscribe();
+      roomUnsubscribe = roomRef.onSnapshot(snap => {
+        if (!snap.exists) return;
+        const data = snap.data();
+
+        // Players
+        const players = data.players || [];
+        document.getElementById('onlinePlayersCount').textContent = players.length;
+        document.getElementById('onlinePlayersList').innerHTML = players.map(p => `
+          <div class="player-chip">${p === data.host ? '👑 ' : ''}${p}</div>
+        `).join('');
+
+        // Role Scratch Card
+        const myRole = data.roles ? data.roles[currentOnlineUser] : null;
+        if (myRole && data.roundId > 0) {
+          document.getElementById('onlineScratchSection').style.display = 'block';
+          const box = document.getElementById('onlineRoleBox');
+          if (myRole === 'winker') {
+            box.className = 'scratch-result winker';
+            document.getElementById('onlineRoleEmoji').textContent = '😉';
+            document.getElementById('onlineRoleTitle').textContent = 'أنت الغماز!';
+            document.getElementById('onlineRoleDesc').textContent = 'حاول تكتّم وماتخليش حد يشك فيك.';
+            document.getElementById('sendWinkBtn').style.display = 'inline-flex';
+          } else {
+            box.className = 'scratch-result citizen';
+            document.getElementById('onlineRoleEmoji').textContent = '🕵️';
+            document.getElementById('onlineRoleTitle').textContent = 'مواطن عادي';
+            document.getElementById('onlineRoleDesc').textContent = 'راقب الروم واكتشف مين الغماز!';
+            document.getElementById('sendWinkBtn').style.display = 'none';
+          }
+
+          if (data.roundId !== lastRoundId) {
+            lastRoundId = data.roundId;
+            setTimeout(() => initScratchCanvas('onlineScratchCanvas'), 80);
+          }
+        }
+
+        // Reveal Box
+        const revealBox = document.getElementById('onlineRevealBox');
+        if (data.revealed && data.roles) {
+          revealBox.style.display = 'block';
+          revealBox.innerHTML = Object.entries(data.roles).map(([p, r]) => `
+            <div class="reveal-item">
+              <strong>${p}</strong>
+              <span class="badge ${r}">${r === 'winker' ? '😉 الغماز' : '🕵️ مواطن'}</span>
+            </div>
+          `).join('');
+        } else {
+          revealBox.style.display = 'none';
+        }
+
+        // Chat
+        const chatBox = document.getElementById('roomChatBox');
+        chatBox.innerHTML = (data.chat || []).map(m => `
+          <div class="chat-msg ${m.system ? 'system' : ''}">
+            ${m.system ? m.text : `<strong>${m.sender}:</strong> ${m.text}`}
+          </div>
+        `).join('');
+        chatBox.scrollTop = chatBox.scrollHeight;
+      });
+    }
+
+    async function startOnlineRound() {
+      if (!db || !currentRoomId) return;
+      const roomRef = db.collection('ghamza_rooms').doc(currentRoomId);
+      const snap = await roomRef.get();
+      const players = snap.data().players || [];
+      if (players.length < 3) {
+        showToast('لازم 3 لاعبين على الأقل في الروم!');
+        return;
+      }
+      const assigned = assignRoles(players);
+      const rolesMap = {};
+      assigned.forEach(a => rolesMap[a.name] = a.role);
+
+      await roomRef.update({
+        roles: rolesMap,
+        roundId: (snap.data().roundId || 0) + 1,
+        revealed: false,
+        chat: firebase.firestore.FieldValue.arrayUnion({ sender: 'النظام', text: 'تم توزيع الأدوار! اخربش الكارت بتاعك.', system: true })
+      });
+    }
+
+    async function revealOnlineRoles() {
+      if (!db || !currentRoomId) return;
+      await db.collection('ghamza_rooms').doc(currentRoomId).update({
+        revealed: true,
+        chat: firebase.firestore.FieldValue.arrayUnion({ sender: 'النظام', text: 'تم كشف الأدوار للجميع!', system: true })
+      });
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text || !db || !currentRoomId) return;
+      input.value = '';
+      await db.collection('ghamza_rooms').doc(currentRoomId).update({
+        chat: firebase.firestore.FieldValue.arrayUnion({ sender: currentOnlineUser, text, system: false })
+      });
+    }
+
+    async function sendQuickWink() {
+      if (!db || !currentRoomId) return;
+      await db.collection('ghamza_rooms').doc(currentRoomId).update({
+        chat: firebase.firestore.FieldValue.arrayUnion({ sender: 'النظام', text: '👀 تم إرسال إشارة غمزة سرية في الروم!', system: true })
+      });
+      playBeep(820, 0.1);
+    }
+
+    function leaveOnlineRoom() {
+      if (roomUnsubscribe) roomUnsubscribe();
+      stopMic();
+      goHome();
+    }
+
+    // ======= Voice Mic UI & Visualizer =======
+    let micStream = null;
+    let micAnimFrame = null;
+
+    async function toggleMic() {
+      if (micStream) {
+        stopMic();
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        document.getElementById('micStatusText').textContent = 'المايك مفتوح (متصل)';
+        document.getElementById('micToggleBtn').textContent = '🔇 كتم';
+
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ctx.createMediaStreamSource(micStream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 32;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const bars = document.querySelectorAll('#eqBars .eq-bar');
+
+        function animate() {
+          analyser.getByteFrequencyData(data);
+          bars.forEach((b, i) => {
+            const val = Math.max(5, (data[i * 2] || 0) / 10);
+            b.style.height = Math.min(24, val) + 'px';
+          });
+          micAnimFrame = requestAnimationFrame(animate);
+        }
+        animate();
+      } catch (err) {
+        showToast('تعذر الوصول للمايكروفون (تأكد من الأذونات)');
+      }
+    }
+
+    function stopMic() {
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      if (micAnimFrame) cancelAnimationFrame(micAnimFrame);
+      document.getElementById('micStatusText').textContent = 'المايك مغلق';
+      document.getElementById('micToggleBtn').textContent = '🎤 فتح';
+      document.querySelectorAll('#eqBars .eq-bar').forEach(b => b.style.height = '6px');
+    }
+  </script>
+</body>
+</html>
